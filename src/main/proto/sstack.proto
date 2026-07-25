@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+option java_package = "com.grpc.binary.stack";
+option java_multiple_files = true;
+
+message UnidirectionalRequest {
+  string Unirequest = 1;
+}
+
+message UnidirectionalResponse {
+  string Uniresponse = 1;
+}
+
+service grpcService {
+  rpc sendGrpcUniRequest(UnidirectionalRequest) returns (UnidirectionalResponse) {};
+}

@@ -1,0 +1,15 @@
+singleServerConfig:
+   idleConnectionTimeout: 10000
+   connectTimeout: 10000
+   timeout: 3000
+   retryAttempts: 3
+   retryInterval: 1500
+   subscriptionsPerConnection: 5
+   clientName: SSTACK-SERVICE
+   address: redis://10.0.1.156:6379
+   subscriptionConnectionMinimumIdleSize: 1
+   subscriptionConnectionPoolSize: 10
+   connectionMinimumIdleSize: 2
+   connectionPoolSize: 5
+   database: 0
+   dnsMonitoringInterval: 5
