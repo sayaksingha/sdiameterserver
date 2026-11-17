@@ -72,4 +72,7 @@ public class StackConfig {
     @Value("${stack.server.subsIdType:0}")
     private int subsIdType;
 
+    @Value("${stack.transaction.timeout.ms:10000}")
+    private long transactionTimeoutMs;
+
 }

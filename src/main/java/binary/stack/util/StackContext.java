@@ -25,6 +25,16 @@ public class StackContext {
 
     public static GenericUtil genericUtil;
 
+    public static TransactionTracker transactionTracker;
+
+    public static TransactionTracker getTransactionTracker() {
+        return transactionTracker;
+    }
+
+    public static void setTransactionTracker(TransactionTracker transactionTracker) {
+        StackContext.transactionTracker = transactionTracker;
+    }
+
     public static StackUtil getStackUtil() {
         return stackUtil;
     }
@@ -46,10 +56,12 @@ public class StackContext {
         StackConfig stackConfig = (StackConfig) applicationContext.getBean("stackConfig");
         StackUtil util = (StackUtil) applicationContext.getBean("stackUtil");
         GenericUtil genUtil = (GenericUtil) applicationContext.getBean(GenericUtil.class);
+        TransactionTracker txTracker = applicationContext.getBean(TransactionTracker.class);
 
         setStackUtil(util);
         setConfig(stackConfig);
         setGenericUtil(genUtil);
+        setTransactionTracker(txTracker);
         
         StackContext.kafkaListenerEndpointRegistry = applicationContext.getBean(KafkaListenerEndpointRegistry.class);
         if (stackConfig != null) {

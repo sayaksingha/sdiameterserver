@@ -19,6 +19,7 @@ import binary.stack.util.GenericUtil;
 import static binary.stack.util.SocketUtil.socketMap;
 import binary.stack.util.StackContext;
 import binary.stack.util.StackUtil;
+import binary.stack.util.TransactionTracker;
 import lombok.extern.flogger.Flogger;
 
 @Service
@@ -49,6 +50,8 @@ public class KafkaExecutorRunnable implements Runnable {
 
     private GenericUtil genUtil;
 
+    private TransactionTracker transactionTracker;
+
     private long sTime;
 
     public KafkaExecutorRunnable(String message, long sTime) {
@@ -58,6 +61,7 @@ public class KafkaExecutorRunnable implements Runnable {
         this.config = StackContext.getConfig();
         this.util = StackContext.getStackUtil();
         this.genUtil = StackContext.getGenericUtil();
+        this.transactionTracker = StackContext.getTransactionTracker();
     }
 
     public KafkaExecutorRunnable() {
@@ -162,6 +166,7 @@ public class KafkaExecutorRunnable implements Runnable {
                     }
 
                     List<Integer> decoded = util.decodeHeader(ccaBytes);
+                    transactionTracker.complete(decoded.get(HOP_BY_HOP_ID));
                     List<byte[]> resC = util.extractAVPData(ccaBytes, resultCodeAvp);
                     int resultCode = -1;
                     if (!resC.isEmpty()) {

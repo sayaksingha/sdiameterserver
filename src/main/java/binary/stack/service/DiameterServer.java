@@ -33,6 +33,7 @@ import binary.stack.util.GenericUtil;
 import binary.stack.util.MetricTags;
 import binary.stack.util.SocketUtil;
 import binary.stack.util.StackUtil;
+import binary.stack.util.TransactionTracker;
 import lombok.extern.flogger.Flogger;
 
 @Service
@@ -51,6 +52,9 @@ public class DiameterServer {
 
     @Autowired
     private GenericUtil genUtil;
+
+    @Autowired
+    private TransactionTracker transactionTracker;
 
     private static final int SESSION_ID_AVP = 263;
     private static final int SUBSCRIPTION_ID = 443;
@@ -384,6 +388,7 @@ public class DiameterServer {
 
             long cRTT = System.currentTimeMillis() - st;
             long ps = System.currentTimeMillis();
+            transactionTracker.track(hh, sessionId);
             messageSender.sendMessage(reqMap);
             long pRTT = System.currentTimeMillis() - ps;
             log.atWarning().log("SID:%s CommandCode: %s HH:%s EE:%s published REQ to Kafka with cRTT:%s ms pRTT:%s ms tRTT:%s ", sessionId, commandCode, hh, ee, cRTT, pRTT, (System.currentTimeMillis() - st));
